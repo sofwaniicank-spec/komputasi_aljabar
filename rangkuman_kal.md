@@ -209,3 +209,58 @@ $$
 
 jika det $\det(A) \neq 0$ maka invers matriks 𝐴 dapat dihitung dengan rumus:
 $A^{-1} = \frac{1}{\det(A)} \cdot \text{adj}(A)$
+
+
+
+Materi 4: Teori Fundamental dan Fondasi Sistem Persamaan Linear
+Sebelum melakukan komputasi tingkat lanjut menggunakan operasi baris elementer, kita perlu memahami terlebih dahulu karakteristik struktur aljabar dari Sistem Persamaan Linear (SPL). Pemahaman teori ini penting agar kita dapat menentukan efisiensi algoritma pemrograman saat menyelesaikan masalah multivariabel.
+
+Konsep Dasar Persamaan Linear
+Secara matematis, persamaan linear dengan $n$ jumlah variabel (x_1,x_2,...,x_$n$)
+merupakan sebuah persamaan yang dapat dikonversi ke dalam format baku berikut:
+$$
+a_1x_1 + a_2x_2 + \cdots + a_nx_n = b
+$$
+Dalam pemodelan data, komponen di atas dibagi menjadi tiga bagian utama:
+
+- **Variabel / Peubah**: Elemen $x_1, x_2, \ldots, x_n$ merupakan nilai tidak diketahui yang ingin dicari oleh sistem komputer.
+
+- **Koefisien**: Nilai $a_1, a_2, \ldots, a_n$ adalah konstanta atau bilangan riil tetap yang terikat langsung di depan variabel.
+
+- **Konstanta Ruas Kanan**: Nilai $b$ merupakan konstanta riil murni hasil dari persamaan.
+
+## Klasifikasi Berdasarkan Sifat Persamaan
+
+Kita dapat mengelompokkan persamaan matematika ke dalam beberapa kategori berdasarkan perilaku variabel dan nilai konstanta ruas kanannya:
+
+1. **Sistem Homogen**: Terjadi apabila nilai konstanta di ruas kanan sama dengan nol ($b = 0$).
+
+2. **Sistem Non-Homogen**: Terjadi apabila nilai konstanta di ruas kanan tidak sama dengan nol ($b \neq 0$).
+
+3. **Persamaan Non-Linear**: Kondisi di mana suatu persamaan gagal memenuhi syarat linearitas. Ciri utamanya adalah adanya variabel yang memiliki pangkat selain satu (misal: $x^2$), adanya operasi perkalian silang antar variabel bebas (misal: $x_1x_2$), atau variabel tersebut terjebak di dalam fungsi transenden/non-polinomial seperti $\sin(x)$, $\ln(x)$, maupun $e^x$.
+
+---
+
+# Karakteristik dan Sifat Solusi SPL
+
+Sistem Persamaan Linear (SPL) adalah gabungan terstruktur dari beberapa persamaan linear. Ditinjau dari sudut pandang geometri maupun analisis numerik, sebuah SPL selalu terikat pada salah satu dari tiga kemungkinan sifat solusi di bawah ini:
+
+1. **Sistem Tidak Konsisten (Inconsistent System)**: Sistem persamaan yang sama sekali tidak memiliki solusi. Secara visual geometri, garis-garis persamaan di dalam ruang tidak pernah saling berpotongan atau bergerak secara sejajar.
+
+2. **Sistem Konsisten Solusi Tunggal (Unique Solution)**: Sistem persamaan yang memiliki tepat satu pasang nilai variabel yang valid. Kondisi ini terpenuhi jika garis-garis persamaan saling beririsan di satu titik potong koordinat yang spesifik.
+
+3. **Sistem Konsisten Solusi Tak Hingga (Infinite Solutions)**: Sistem persamaan yang memiliki banyak sekali penyelesaian. Hal ini biasanya terjadi jika garis persamaan saling berhimpit satu sama lain, sehingga setiap titik di sepanjang garis merupakan solusi yang valid.
+
+---
+
+# Formulasi Berbasis Struktur Matriks
+
+Untuk mempermudah pemrosesan paralel oleh memori komputer, sekumpulan persamaan linear diubah ke dalam bentuk representasi matriks $[A|b]$:
+
+- **Matriks Koefisien ($A$)**: Wadah dua dimensi berukuran $m \times n$ untuk menyimpan seluruh angka koefisien variabel dari sistem persamaan.
+
+- **Vektor Konstanta ($b$)**: Vektor kolom berukuran $m \times 1$ untuk menampung seluruh nilai di ruas kanan persamaan.
+
+- **Matriks Augmented ($[A|b]$)**: Matriks gabungan yang menempelkan vektor $b$ di sebelah kanan matriks $A$. Matriks augmented inilah yang menjadi objek utama saat mengeksekusi algoritma reduksi baris.
+
+--- 
